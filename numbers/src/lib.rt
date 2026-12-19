@@ -1,0 +1,17 @@
+//! A function that is proved to meet its contract.
+//!
+//! `specs/Lib.antt` defines `larger`, and `proofs/Lib.antt` proves that `max` returns it.
+
+/// Returns the larger of `x` and `y`. It never panics, and it always returns.
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+
+#[test]
+fn max_ignores_the_order() {
+    assert_eq!(max(3, 7), 7);
+    assert_eq!(max(7, 3), 7);
+}

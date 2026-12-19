@@ -1,0 +1,4 @@
+/bazel-*
+/.tools/
+/user.bazelrc
+/setup.log

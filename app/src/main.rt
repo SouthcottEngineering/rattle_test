@@ -1,0 +1,7 @@
+//! Prints the result of a function that `numbers` proves correct.
+
+// Printing needs `#[unconfined]`, which means that `main` can't promise anything itself.
+#[unconfined]
+fn main() {
+    println!("The larger of 3 and 7 is {}.", numbers::max(3, 7));
+}

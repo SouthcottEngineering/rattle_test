@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Runs the Bazel version that .bazelversion names, so you don't need to install it:
+#
+#   tools/bazel build //...
+#
+# If you do have Bazelisk installed as `bazel`, it calls this file too, with BAZEL_REAL set.
+
+set -euo pipefail
+
+if [ -n "${BAZEL_REAL:-}" ]; then
+  exec "$BAZEL_REAL" "$@"
+fi
+
+version=v1.31.0
+sha256=37c6c243a5a0d2cb6a16a74012c108c47ae9eb5c0455251881e66e7f393a4ce1
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+bazelisk=$root/.tools/bazelisk-$version
+
+if [ ! -x "$bazelisk" ]; then
+  mkdir -p "$root/.tools"
+  partial=$(mktemp "$bazelisk.XXXXXX")
+  trap 'rm -f "$partial"' EXIT
+  curl -fsSL -o "$partial" "https://github.com/bazelbuild/bazelisk/releases/download/$version/bazelisk-linux-amd64"
+  echo "$sha256  $partial" | sha256sum --check --quiet
+  chmod 755 "$partial"
+  mv "$partial" "$bazelisk"
+fi
+
+# Otherwise Bazelisk would call this file again.
+export BAZELISK_SKIP_WRAPPER=1
+exec "$bazelisk" "$@"

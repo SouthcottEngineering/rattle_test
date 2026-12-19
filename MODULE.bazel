@@ -1,0 +1,10 @@
+"""A starter project in Rattle."""
+
+# This can't be called "rattle", which is the name of the compiler's own module.
+module(name = "starter")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "third_party/rattle/rattle",
+)

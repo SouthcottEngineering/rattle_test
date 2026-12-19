@@ -1,0 +1,6 @@
+# Proofs are slow to check, so a change to your PATH shouldn't discard their cached results.
+build --incompatible_strict_action_env
+test --test_output=errors
+
+# Your own options, which git ignores.
+try-import %workspace%/user.bazelrc
