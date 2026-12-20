@@ -14,7 +14,7 @@ tools/setup.sh
 
 There is no prebuilt compiler, so this builds it from source. Upstream's figure is four to six hours on 12 cores. To keep it going after you log out, run `nohup tools/setup.sh > setup.log 2>&1 &` instead.
 
-Everything goes in this folder, except for Bazel's caches in `~/.cache`.
+Everything goes in this folder, except for Bazel's caches in `~/.cache`. One of those, `~/.cache/research-rattle`, is shared with other Rattle projects on the same machine and holds several GB. `.bazelrc` sets it.
 
 ## Working on it
 

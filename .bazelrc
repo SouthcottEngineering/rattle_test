@@ -1,5 +1,9 @@
 # Proofs are slow to check, so a change to your PATH shouldn't discard their cached results.
 build --incompatible_strict_action_env
+
+# Shared with other Rattle projects on this machine, so each one doesn't check the standard library again.
+# Bazel trusts what it finds here, so don't share it with people or jobs that you don't trust.
+build --disk_cache=~/.cache/research-rattle
 test --test_output=errors
 
 # Your own options, which git ignores.
